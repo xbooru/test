@@ -43,6 +43,7 @@ export function demoDays() {
   addRange(days, 2025, 10, 11, 13, "closedAlert");
   addRange(days, 2025, 10, 17, 24, "closedAlert");
   addRange(days, 2025, 10, 29, 30, "closedAlert");
+  days["2025-11-03"].holiday = true;
   days["2025-11-23"].holiday = true;
   days["2025-11-24"].holiday = true;
 

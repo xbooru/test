@@ -85,6 +85,7 @@ test("demo day assignments match the supplied calendar screenshots", () => {
   assert.equal(getEffectiveDay(state, "2025-10-01").status, "regular");
 
   assert.equal(getEffectiveDay(state, "2025-11-03").status, "event");
+  assert.equal(getEffectiveDay(state, "2025-11-03").holiday, true);
   assert.equal(getEffectiveDay(state, "2025-11-08").status, "event");
   assert.equal(getEffectiveDay(state, "2025-11-10").status, "event");
   assert.equal(getEffectiveDay(state, "2025-11-11").status, "closedAlert");
@@ -106,7 +107,8 @@ test("legend order is the reference order, editor puts the default first", () =>
     "event",
   ]);
   assert.equal(EDITOR_ORDER[0], "regular");
-  assert.equal(statusLegend("regular", "ja"), "通常営業日（10:30-18:00 最終受付）");
+  assert.equal(statusLegend("regular", "ja"), "通常営業日（10:30-18:00最終受付）");
+  assert.equal(statusLegend("tan", "ja"), "会津若松（10:30~18:00最終受付）");
   assert.deepEqual(statusText("green", "ru"), {
     label: "Точка в центре",
     detail: "10:00–19:00",

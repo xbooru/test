@@ -3,14 +3,13 @@
 
   --color-bg: #f2efe8;
   --color-surface: #ffffff;
-  --color-surface-soft: #faf8f2;
-  --color-border: #dad4c7;
-  --color-border-input: #7d786d;
+  --color-surface-soft: #f8f5ef;
+  --color-border: #d9d3c6;
+  --color-border-input: #7a756b;
   --color-text: #11100e;
   --color-text-muted: #5f5a50;
   --color-accent: #1c1916;
   --color-on-accent: #ffffff;
-  --color-sun: #d24033;
   --color-danger: #a6271b;
   --color-success: #1f6b4a;
 
@@ -21,16 +20,16 @@
   --color-status-closed: #ffffff;
   --color-status-closed-alert: #ff5757;
 
-  --color-holiday: #9a3e0b;
-  --color-holiday-strong: #4f1805;
-  --color-weekend-sat: #2f6fb0;
-  --color-weekend-sun: #c62f2f;
-  --color-legend-border: #7d786d;
+  --color-holiday: #cb6b1f;
+  --color-holiday-strong: #cb6b1f;
+  --color-weekend-sat: #1d3a60;
+  --color-weekend-sun: #a53c3a;
+  --color-legend-outline: #2b3a29;
   --color-overlay: rgba(17, 16, 14, 0.42);
 
-  --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Noto Serif", "Noto Serif JP", serif;
-  --font-display: var(--font-serif);
+  --font-sans: "Urbanist", "Inter", "Noto Sans JP", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: "Urbanist", "Inter", "Noto Sans JP", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-xs: 12px;
@@ -45,16 +44,19 @@
   --text-xl-line: 34px;
   --text-display: 48px;
   --text-display-line: 48px;
-  --text-year: clamp(14px, 4vw, 19px);
-  --text-year-line: 20px;
-  --text-weekday: clamp(11.5px, 3.35vw, 15px);
-  --text-weekday-line: 16px;
-  --text-date: clamp(14.5px, 4.35vw, 21px);
-  --text-date-line: 21px;
-  --text-legend: clamp(13px, 3.6vw, 17px);
-  --text-legend-line: 21px;
-  --text-month: clamp(52px, 15vw, 78px);
-  --text-month-line: 0.84;
+
+  /* Значения для документации и лендинга; в календаре всё считается
+     через design-единицу --u от ширины постера 736. */
+  --text-month: clamp(42px, 10.9vw, 49px);
+  --text-month-line: 1;
+  --text-year: clamp(13.5px, 3.55vw, 16px);
+  --text-year-line: 1;
+  --text-weekday: clamp(12px, 3.2vw, 14.4px);
+  --text-weekday-line: 1;
+  --text-date: clamp(14px, 3.67vw, 16.5px);
+  --text-date-line: 1;
+  --text-legend: clamp(13px, 3.4vw, 15.2px);
+  --text-legend-line: 1.2;
 
   --space-0: 0;
   --space-1: 4px;
@@ -69,9 +71,9 @@
   --space-16: 64px;
   --space-20: 80px;
 
-  --radius-sm: 2px;
+  --radius-sm: 0px;
   --radius-md: 12px;
-  --radius-lg: 24px;
+  --radius-lg: 20px;
   --radius-pill: 999px;
 
   --shadow-sheet: 0 -18px 50px rgba(17, 16, 14, 0.16);
@@ -82,6 +84,5 @@
   --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --page-max: 448px;
-  --content-width: 73%;
   --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
 }

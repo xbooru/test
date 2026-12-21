@@ -9,7 +9,7 @@ export const STATUSES = Object.freeze([
     legendOrder: 3,
     editorOrder: 1,
     labels: {
-      ja: { label: "通常営業日", detail: "10:30-18:00 最終受付" },
+      ja: { label: "通常営業日", detail: "10:30-18:00最終受付" },
       ru: { label: "Обычный день", detail: "10:30–18:00" },
     },
   },
@@ -18,7 +18,7 @@ export const STATUSES = Object.freeze([
     legendOrder: 1,
     editorOrder: 5,
     labels: {
-      ja: { label: "会津若松", detail: "10:30-18:00 最終受付" },
+      ja: { label: "会津若松", detail: "10:30~18:00最終受付" },
       ru: { label: "Точка на Садовой", detail: "10:30–18:00" },
     },
   },

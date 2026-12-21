@@ -29,8 +29,8 @@ const STRINGS = {
     ru: "Данные хранятся только на этом устройстве",
   },
   about: {
-    ja: "Hibi 1.1.0 · オフラインカレンダー",
-    ru: "Hibi 1.1.0 · офлайн-календарь",
+    ja: "Hibi 1.2.0 · オフラインカレンダー",
+    ru: "Hibi 1.2.0 · офлайн-календарь",
   },
   importConfirm: {
     ja: "今のデータを、ファイルの内容に置き換えますか？",
@@ -135,7 +135,7 @@ export function formatLongDate(dateKey) {
   if (currentLocale === "ja") {
     return `${year}年${month + 1}月${day}日（${weekday}）`;
   }
-  return `${weekday}, ${day} ${MONTHS_GENITIVE[month]} ${year} г.`;
+  return `${weekday}, ${day} ${MONTHS_GENITIVE[month]} ${year}\u00a0г.`;
 }
 
 export function formatDayAria(dateKey, day) {
