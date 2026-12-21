@@ -1,4 +1,4 @@
-const CACHE = "hibi-shell-v1.2.1";
+const CACHE = "hibi-shell-v1.2.2";
 
 const ASSETS = [
   "./",

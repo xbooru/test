@@ -1,5 +1,5 @@
 /* --------------------------------------------------------------------------
-   Hibi 1.2.1 — календарь в стиле трёх присланных макетов:
+   Hibi 1.2.2 — календарь в стиле трёх присланных макетов:
    бумага, квадратные плашки, крупный месяц, Urbanist + Noto Sans JP.
    -------------------------------------------------------------------------- */
 
@@ -1294,5 +1294,77 @@ svg {
 
   .landing-install {
     width: 100%;
+  }
+}
+
+/* На телефоне постер 4:5 оставляет слишком много пустой бумаги под
+   легендой. Здесь композиция занимает высоту экрана: сетка становится
+   шире, цифры плотнее, а легенда садится к нижнему краю. */
+@media (max-width: 599px) {
+  .app {
+    align-items: stretch;
+    padding-bottom: 0;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calendar {
+    --u: calc(100cqw / 590);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: calc(env(safe-area-inset-top) + clamp(26px, 7svh, 76px)) 0
+      calc(env(safe-area-inset-bottom) + clamp(46px, 10svh, 112px));
+  }
+
+  .hero {
+    position: relative;
+    height: clamp(124px, 24svh, 230px);
+    flex: none;
+  }
+
+  .year-btn {
+    left: max(0px, calc(4.15cqw - 10px));
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .month-head {
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .settings-btn {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .weekdays {
+    width: calc(100cqw * 541.2 / 590);
+    flex: none;
+    font-weight: 600;
+  }
+
+  .days {
+    width: calc(100cqw * 541.2 / 590);
+    margin-top: clamp(14px, 2.4svh, 26px);
+    grid-auto-rows: clamp(40px, 7.1svh, 72px);
+    row-gap: clamp(6px, 1svh, 10px);
+    font-size: calc(28 * var(--u));
+    font-weight: 600;
+    flex: none;
+  }
+
+  .day {
+    font-weight: 600;
+  }
+
+  .legend-wrap {
+    margin-top: auto;
+    flex: none;
   }
 }
