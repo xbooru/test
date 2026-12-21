@@ -98,9 +98,11 @@ node --test tests/calendar.test.mjs
 - `https://xbooru.github.io/test/` — 200, заголовок лендинга на месте;
 - `/app/`, `manifest.webmanifest`, `sw.js`, `css/tokens.css` и шрифт
   `noto-sans-jp-subset.woff2` — 200, корректные MIME-типы;
-- Chrome на живом HTTPS-адресе: шрифты загружены, горизонтального скролла нет,
-  manifest и installability — без ошибок, service worker `activated`;
-- `/app/` на живом адресе открывает текущий месяц, ошибок консоли нет.
+- Chrome на живом HTTPS-адресе: версия 1.0.1, шрифты загружены,
+  горизонтального скролла нет, manifest и installability — без ошибок,
+  service worker активен;
+- `/app/` на живом адресе открывает текущий месяц, прижат к верху, ошибок
+  консоли нет.
 
 Ссылка для установки: <https://xbooru.github.io/test/>.
 
