@@ -293,9 +293,15 @@ function registerServiceWorker() {
     });
     try {
       const scope = new URL("../", import.meta.url);
-      await navigator.serviceWorker.register(new URL("sw.js", scope), {
-        scope: scope.href,
-        updateViaCache: "none",
+      const registration = await navigator.serviceWorker.register(
+        new URL("sw.js", scope),
+        {
+          scope: scope.href,
+          updateViaCache: "none",
+        },
+      );
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) registration.update().catch(() => {});
       });
     } catch (error) {
       console.warn("Hibi: service worker не зарегистрирован", error);

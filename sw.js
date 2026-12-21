@@ -1,4 +1,4 @@
-const CACHE = "hibi-shell-v1.2.0";
+const CACHE = "hibi-shell-v1.2.1";
 
 const ASSETS = [
   "./",
@@ -29,7 +29,13 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) =>
+        cache.addAll(
+          ASSETS.map(
+            (url) => new Request(url, { cache: "reload" }),
+          ),
+        ),
+      )
       .then(() => self.skipWaiting()),
   );
 });
@@ -62,7 +68,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then((response) => cachePut(request, response))
         .catch(() =>
           caches.match(request, { ignoreSearch: true }).then(
@@ -79,7 +85,7 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     caches.match(request, { ignoreSearch: true }).then((cached) => {
-      const network = fetch(request)
+      const network = fetch(request, { cache: "no-cache" })
         .then((response) => cachePut(request, response))
         .catch(() => cached);
       return cached || network;
