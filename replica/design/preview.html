@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hibi — design system check</title>
+    <link rel="stylesheet" href="../../css/tokens.css" />
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <style>
+      .ds {
+        width: min(100%, 980px);
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+      .ds-header {
+        margin-bottom: 56px;
+      }
+      .ds-kicker {
+        margin: 0 0 12px;
+        color: var(--color-text-muted);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .ds h1 {
+        margin: 0;
+        font-size: clamp(36px, 6vw, 58px);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .ds-intro {
+        max-width: 42em;
+        margin: 18px 0 0;
+        color: var(--color-text-muted);
+      }
+      .ds-section {
+        margin-top: 54px;
+      }
+      .ds-section h2 {
+        margin: 0 0 18px;
+        font-size: 18px;
+        line-height: 24px;
+      }
+      .ds-note {
+        margin: 0 0 18px;
+        color: var(--color-text-muted);
+        font-size: 13px;
+      }
+      .ds-swatches {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 12px;
+      }
+      .ds-swatch {
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: 12px;
+        background: var(--color-surface);
+      }
+      .ds-chip {
+        height: 64px;
+        border-bottom: 1px solid var(--color-border);
+      }
+      .ds-swatch p {
+        margin: 0;
+        padding: 9px 10px;
+        font-size: 11px;
+        line-height: 15px;
+      }
+      .ds-swatch code {
+        display: block;
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 10px;
+      }
+      .ds-type {
+        display: grid;
+        gap: 18px;
+      }
+      .ds-type-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px 24px;
+      }
+      .ds-type-row small {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 10px;
+      }
+      .ds-month {
+        font-family: var(--font-display);
+        font-size: var(--text-month);
+        font-weight: 800;
+        line-height: var(--text-month-line);
+      }
+      .ds-year {
+        font-size: var(--text-year);
+        line-height: var(--text-year-line);
+      }
+      .ds-weekday {
+        font-size: var(--text-weekday);
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+      .ds-date {
+        font-size: var(--text-date);
+        font-weight: 550;
+      }
+      .ds-legend {
+        font-size: var(--text-legend);
+        line-height: 1.5;
+      }
+      .ds-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        column-gap: 6px;
+        row-gap: 7px;
+        width: min(100%, 328px);
+        margin-bottom: 32px;
+      }
+      .ds-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .ds-status {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: min(100%, 360px);
+      }
+      .ds-legend-demo {
+        width: min(100%, 328px);
+      }
+      .ds-panel-demo {
+        width: min(100%, 420px);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        background: var(--color-surface);
+        box-shadow: var(--shadow-pop);
+      }
+      @media (max-width: 600px) {
+        .ds {
+          padding: 28px 18px 56px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="ds">
+      <header class="ds-header">
+        <p class="ds-kicker">Hibi · design system check</p>
+        <h1>Токены и примитивы</h1>
+        <p class="ds-intro">
+          Одна страница для проверки ролей цвета, шкалы, сетки, статусов дня,
+          легенды, кнопок и нижнего листа. Приложение собирается из этих же
+          классов; здесь нет отдельных «дизайнерских» копий.
+        </p>
+      </header>
+
+      <section class="ds-section">
+        <h2>Цветовые роли</h2>
+        <p class="ds-note">
+          Пять статусных заливок, два выходных, бумага и собственный акцент Hibi.
+          Контраст всех текстовых пар — в
+          <a href="contrast-report.txt">contrast-report.txt</a>.
+        </p>
+        <div class="ds-swatches">
+          <div class="ds-swatch">
+            <div class="ds-chip" style="background: var(--color-bg)"></div>
+            <p>bg<code>#F2EFE8</code></p>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-chip" style="background: var(--color-status-location-a)"></div>
+            <p>status-location-a<code>#DDC3AA</code></p>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-chip" style="background: var(--color-status-location-b)"></div>
+            <p>status-location-b<code>#7DAA95</code></p>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-chip" style="background: var(--color-status-event)"></div>
+            <p>status-event<code>#FFDE59</code></p>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-chip" style="background: var(--color-status-closed-alert)"></div>
+            <p>status-closed-alert<code>#FF5757</code></p>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-chip" style="background: var(--color-accent)"></div>
+            <p>accent<code>#2F5144</code></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section">
+        <h2>Типографика</h2>
+        <div class="ds-type">
+          <div class="ds-type-row">
+            <span class="ds-month">10</span>
+            <span class="ds-year">2025</span>
+            <small>Barlow Condensed 800 · месяц / Inter 400 · год</small>
+          </div>
+          <div class="ds-type-row">
+            <span class="ds-weekday">M&nbsp;&nbsp;T&nbsp;&nbsp;W&nbsp;&nbsp;T&nbsp;&nbsp;F&nbsp;&nbsp;S&nbsp;&nbsp;S</span>
+            <span class="ds-date">17&nbsp;&nbsp;18&nbsp;&nbsp;31</span>
+            <small>дни недели / даты</small>
+          </div>
+          <div class="ds-type-row">
+            <span class="ds-legend">通常営業日（10:30-18:00 最終受付）</span>
+            <small>Noto Sans JP 400 · легенда</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-section">
+        <h2>Ячейки дня</h2>
+        <p class="ds-note">
+          Обычный, песочный, зелёный, событие, белый выходной, красный выходной.
+          Праздник и «сегодня» показаны поверх заливок.
+        </p>
+        <div class="ds-grid">
+          <button class="day" type="button" data-status="regular">1</button>
+          <button class="day" type="button" data-status="tan">2</button>
+          <button class="day" type="button" data-status="green">3</button>
+          <button class="day" type="button" data-status="event">4</button>
+          <button class="day" type="button" data-status="closed">5</button>
+          <button class="day" type="button" data-status="closedAlert">6</button>
+          <button class="day is-holiday" type="button" data-status="regular">7</button>
+          <button class="day is-holiday" type="button" data-status="tan">8</button>
+          <button class="day is-holiday" type="button" data-status="green">9</button>
+          <button class="day is-holiday" type="button" data-status="closedAlert">10</button>
+          <button class="day is-today" type="button" data-status="regular">11</button>
+        </div>
+      </section>
+
+      <section class="ds-section">
+        <h2>Легенда</h2>
+        <div class="ds-legend-demo">
+          <ul class="legend">
+            <li class="legend-item">
+              <span class="legend-swatch" data-status="tan"></span>
+              <span class="legend-label">会津若松（10:30-18:00 最終受付）</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch" data-status="green"></span>
+              <span class="legend-label">仲町台（10:00-19:00）</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch" data-status="regular"></span>
+              <span class="legend-label">通常営業日（10:30-18:00 最終受付）</span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch" data-status="closed"></span>
+              <span class="legend-label">お休み</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ds-section">
+        <h2>Кнопки и сегменты</h2>
+        <div class="ds-buttons">
+          <button class="btn primary" type="button">Сохранить</button>
+          <button class="btn secondary" type="button">Экспорт JSON</button>
+          <button class="btn ghost" type="button">Отмена</button>
+          <button class="btn ghost danger" type="button">Сбросить</button>
+          <button class="btn primary" type="button" disabled>Недоступно</button>
+        </div>
+        <div class="segmented" style="width: min(100%, 320px); margin-top: 16px">
+          <button type="button" aria-pressed="true">日本語</button>
+          <button type="button" aria-pressed="false">Русский</button>
+        </div>
+      </section>
+
+      <section class="ds-section">
+        <h2>Выбор статуса и лист</h2>
+        <div class="ds-status">
+          <button class="status-option" type="button" aria-pressed="true">
+            <span class="status-swatch" data-status="regular"></span>
+            <span class="status-copy">
+              <span class="status-name">通常営業日</span>
+              <span class="status-detail">10:30-18:00 最終受付</span>
+            </span>
+          </button>
+          <button class="status-option" type="button" aria-pressed="false">
+            <span class="status-swatch" data-status="closed"></span>
+            <span class="status-copy"><span class="status-name">お休み</span></span>
+          </button>
+          <button class="status-option" type="button" aria-pressed="false">
+            <span class="status-swatch" data-status="closedAlert"></span>
+            <span class="status-copy"><span class="status-name">お休み</span></span>
+          </button>
+          <button class="status-option" type="button" aria-pressed="false">
+            <span class="status-swatch" data-status="event"></span>
+            <span class="status-copy"><span class="status-name">イベント出店日</span></span>
+          </button>
+        </div>
+
+        <div class="ds-panel-demo sheet-panel" style="margin-top: 24px">
+          <header class="sheet-head">
+            <h2 class="sheet-title">Пример нижнего листа</h2>
+          </header>
+          <label class="toggle-row">
+            <input type="checkbox" checked />
+            <span class="toggle-box" aria-hidden="true"></span>
+            <span class="toggle-copy">
+              <span class="toggle-title">Праздник</span>
+              <span class="toggle-hint">Число выделится цветом</span>
+            </span>
+          </label>
+          <footer class="sheet-actions">
+            <button class="btn ghost danger" type="button">Сбросить</button>
+            <span class="spacer"></span>
+            <button class="btn ghost" type="button">Отмена</button>
+            <button class="btn primary" type="button">Сохранить</button>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+

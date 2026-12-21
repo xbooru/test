@@ -1,0 +1,10 @@
+{
+  "name": "hibi-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hibi — offline calendar PWA with a paper-like 4:5 composition.",
+  "scripts": {
+    "test": "node --test tests/calendar.test.mjs"
+  }
+}

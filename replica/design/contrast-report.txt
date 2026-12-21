@@ -1,0 +1,33 @@
+﻿  AAA   16.56:1  text                     on bg                   
+  AAA   19.02:1  text                     on surface              
+  AAA   16.56:1  text                     on status-regular       
+  AAA   11.28:1  text                     on status-location-a    
+  AAA    7.30:1  text                     on status-location-b    
+  AAA   14.35:1  text                     on status-event         
+  AAA   19.02:1  text                     on status-closed        
+  AA     6.12:1  text                     on status-closed-alert  
+  AA     5.97:1  text-muted               on bg                   
+  AA     6.85:1  text-muted               on surface              
+  AAA    7.68:1  accent                   on bg                   
+  AAA    8.82:1  accent                   on surface              
+  AAA    8.82:1  on-accent                on accent               
+  AA     6.25:1  danger                   on bg                   
+  AAA    7.17:1  danger                   on surface              
+  AA     5.61:1  success                  on bg                   
+  AA     5.96:1  holiday                  on bg                   
+  AA     6.85:1  holiday                  on surface              
+  AA     5.96:1  holiday                  on status-regular       
+  AAA    8.50:1  holiday-strong           on status-location-a    
+  AA     5.16:1  holiday                  on status-event         
+  AA     6.85:1  holiday                  on status-closed        
+  AA     5.50:1  holiday-strong           on status-location-b    
+  AA     4.61:1  holiday-strong           on status-closed-alert  
+  AA     4.55:1  weekend-sat              on bg                   
+  AA     4.75:1  weekend-sun              on bg                   
+  PASS   3.83:1  border-input             on bg                   ui
+  PASS   4.39:1  border-input             on surface              ui
+  PASS   3.83:1  legend-border            on bg                   ui
+  PASS   4.39:1  legend-border            on status-closed        ui
+  PASS   7.68:1  accent                   on bg                   ui
+
+  31 pairs, 0 failing AA

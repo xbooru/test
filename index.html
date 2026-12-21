@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Hibi — календарь рабочих дней и событий</title>
+    <meta
+      name="description"
+      content="Hibi — минималистичный календарь рабочих дней, выходных и событий. Устанавливается на телефон и работает без интернета."
+    />
+    <meta name="theme-color" content="#F2EFE8" />
+    <meta name="color-scheme" content="light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hibi" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="icons/favicon.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      if (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      ) {
+        window.location.replace("app/?lang=ru&setlang=1");
+      }
+    </script>
+    <script type="module" src="js/landing.js"></script>
+  </head>
+  <body class="landing-body">
+    <main class="landing">
+      <section class="landing-copy">
+        <div class="brand-row">
+          <img
+            class="brand-icon"
+            src="icons/icon-192.png"
+            width="44"
+            height="44"
+            alt=""
+          />
+          <span class="brand-word">Hibi</span>
+        </div>
+
+        <p class="landing-eyebrow">Календарь работы и событий</p>
+        <h1>Дни, которые видно.</h1>
+        <p class="landing-lead">
+          Рабочие дни, выходные, выездные события и две точки — на одном экране.
+          Открывается с телефона и работает без интернета.
+        </p>
+
+        <div class="landing-actions">
+          <button
+            type="button"
+            class="btn primary landing-install"
+            id="installButton"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14" />
+            </svg>
+            <span id="installLabel">Установить на телефон</span>
+          </button>
+          <a class="landing-open" href="app/?lang=ru&setlang=1"
+            >Открыть календарь</a
+          >
+        </div>
+
+        <p class="landing-hint" id="installHint" hidden></p>
+        <p class="landing-note">
+          Без аккаунта. Данные остаются на устройстве. Язык календаря меняется
+          в настройках.
+        </p>
+      </section>
+
+      <section class="landing-preview" aria-hidden="true">
+        <div class="preview-stack">
+          <div class="preview-card">
+            <div class="preview-hero">
+              <span class="preview-year">2025</span>
+              <span class="preview-month">10</span>
+            </div>
+            <div class="preview-weekdays">
+              <span>M</span>
+              <span>T</span>
+              <span>W</span>
+              <span>T</span>
+              <span>F</span>
+              <span>S</span>
+              <span>S</span>
+            </div>
+            <div class="preview-days" id="previewDays"></div>
+            <ul class="preview-legend">
+              <li>
+                <span class="legend-swatch" data-status="regular"></span>
+                <span>Обычный день</span>
+              </li>
+              <li>
+                <span class="legend-swatch" data-status="closed"></span>
+                <span>Выходной</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
