@@ -86,6 +86,19 @@ node --test tests/calendar.test.mjs
 
 - исключений и ошибок консоли нет.
 
+## Опубликованная версия
+
+После push в `main` и включения GitHub Pages (source: `main`, `/`) проверено:
+
+- `https://xbooru.github.io/test/` — 200, заголовок лендинга на месте;
+- `/app/`, `manifest.webmanifest`, `sw.js`, `css/tokens.css` и шрифт
+  `noto-sans-jp-subset.woff2` — 200, корректные MIME-типы;
+- Chrome на живом HTTPS-адресе: шрифты загружены, горизонтального скролла нет,
+  manifest и installability — без ошибок, service worker `activated`;
+- `/app/` на живом адресе показывает октябрь 2025, ошибок консоли нет.
+
+Ссылка для установки: <https://xbooru.github.io/test/>.
+
 ## Что не проверялось
 
 - установка на физический Android/iPhone и системный экран «Домой»;
