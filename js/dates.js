@@ -60,6 +60,10 @@ export function todayKey() {
   return toDateKey(new Date());
 }
 
+export function currentMonth(now = new Date()) {
+  return { year: now.getFullYear(), month: now.getMonth() };
+}
+
 export function eachDayOfMonth(year, month) {
   const total = daysInMonth(year, month);
   const out = [];
@@ -68,4 +72,3 @@ export function eachDayOfMonth(year, month) {
   }
   return out;
 }
-

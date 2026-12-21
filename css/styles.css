@@ -130,16 +130,6 @@ svg {
   touch-action: pan-y;
 }
 
-/* A 4:5 reference card stays top-aligned; tall phone screens centre the
-   same composition so the lower half does not look accidentally empty. */
-@media (min-height: 620px) and (orientation: portrait) {
-  .app {
-    align-items: center;
-    padding-top: max(24px, env(safe-area-inset-top));
-    padding-bottom: max(24px, env(safe-area-inset-bottom));
-  }
-}
-
 /* --------------------------------------------------------------------------
    Month header
    -------------------------------------------------------------------------- */

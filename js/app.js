@@ -1,5 +1,5 @@
 import {
-  DEMO_VIEW,
+  currentMonth,
   monthKey,
   parseDateKey,
   parseMonthKey,
@@ -39,11 +39,9 @@ if (forceLocale) state.settings.locale = queryLocale;
 setLocale(state.settings.locale);
 
 let currentToday = todayKey();
-let view =
-  parseMonthKey(state.settings.view) || {
-    year: DEMO_VIEW.year,
-    month: DEMO_VIEW.month,
-  };
+// A calendar should open on the month the person is actually in. Demo months
+// stay available through the arrows, but never become the launch screen.
+let view = currentMonth();
 state.settings.view = monthKey(view.year, view.month);
 
 let deferredInstallPrompt = null;
@@ -180,11 +178,7 @@ async function importData(text) {
     const imported = importState(text);
     state = imported;
     setLocale(state.settings.locale);
-    view =
-      parseMonthKey(state.settings.view) || {
-        year: DEMO_VIEW.year,
-        month: DEMO_VIEW.month,
-      };
+    view = parseMonthKey(state.settings.view) || currentMonth();
     state.settings.view = monthKey(view.year, view.month);
     currentToday = todayKey();
     initStaticText();
@@ -290,6 +284,13 @@ function bindEvents() {
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   const start = async () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
     try {
       const scope = new URL("../", import.meta.url);
       await navigator.serviceWorker.register(new URL("sw.js", scope), {

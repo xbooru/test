@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   DEMO_VIEW,
+  currentMonth,
   daysInMonth,
   firstWeekdayMonday,
   monthKey,
@@ -51,6 +52,10 @@ test("date helpers work with local dates and reject impossible days", () => {
   assert.deepEqual(parseMonthKey("2025-10"), { year: 2025, month: 9 });
   assert.equal(parseMonthKey("2025-13"), null);
   assert.deepEqual(DEMO_VIEW, { year: 2025, month: 9 });
+  assert.deepEqual(currentMonth(new Date(2026, 11, 21, 23, 59)), {
+    year: 2026,
+    month: 11,
+  });
 });
 
 test("reference demo reproduces September, October and November legends", () => {
@@ -158,4 +163,3 @@ test("export and import round-trip the editable state", () => {
   assert.throws(() => importState("{not json"));
   assert.throws(() => importState("null"));
 });
-
