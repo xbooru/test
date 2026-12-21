@@ -3,6 +3,31 @@
 Все компоненты строятся на `css/tokens.css`. Цвета — только через роли, не через hex
 в разметке или JavaScript.
 
+## BrandMarks
+
+```
+SunDisc
+  роль     красный круг-солнце за месяцем (::before) и за карточкой лендинга
+  tokens   --color-sun, --radius-pill
+  a11y     декоративный слой, aria-hidden
+  used on  S01, L01
+
+VerticalWordmark
+  роли     «日々» в левом поле приложения, «日々の暦» на лендинге
+  tokens   --font-serif, --color-text, --text-*, clamp, safe-area
+  a11y     aria-hidden; текст не озвучивается
+  used on  S01, L01
+
+PaperGrain
+  роль     img/paper-grain.png на body и карточке превью
+  tokens   --color-bg
+  a11y     декоративный фон, не влияет на контраст текста
+  used on  S01, L01
+```
+
+Иконка бренда — красный круг `--color-sun` с иероглифом `日` на бумажном
+фоне. Прежние четыре цветных квадрата в 1.1.0 заменены.
+
 ## MonthHeader
 
 ```
@@ -10,8 +35,8 @@ MonthHeader
   части    год-кнопка (слева), стрелки ‹ ›, h1 месяц, кнопка настроек (справа)
   layout   год и настройки абсолютно по краям; группа месяца центрируется
   states   default, hover, focus-visible, active, disabled (стрелки на границах нет)
-  tokens   --font-display, --text-month, --color-text, --color-text-muted,
-           --shadow-focus, --radius-md
+  tokens   --font-serif (через --font-display), --text-month, --color-text,
+           --color-text-muted, --color-sun, --shadow-focus, --radius-md
   a11y     h1 = номер месяца; стрелки — <button> с aria-label;
            год — <button> «Перейти к сегодняшнему дню»; настройки — <button> с aria-label
   used on  S01
@@ -34,7 +59,8 @@ WeekdayRow
 DayCell
   variants regular (без заливки), location-a (песочный), location-b (зелёный),
            event (жёлтый), closed-soft (белый), closed-alert (красный)
-  sizes    fluid: 7 колонок, пропорция 65:57, минимум 24×24, на 390px ≈ 35×31
+  sizes    fluid: 7 колонок, пропорция 65:57, минимум 24×24, на 390px ≈ 35×31;
+           дата 17px/600, месяц 58px/700
   states   default, hover, active, focus-visible, today (чёрная точка), holiday
            (--color-holiday / --color-holiday-strong), selected (в диалоге)
   tokens   --radius-sm, --text-date, --color-text, --color-holiday*, --color-*
@@ -43,7 +69,7 @@ DayCell
 ```
 
 Почему holiday-strong: на песочной, зелёной и красной плашках базовый оранжевый не даёт
-4.5:1 для даты 14px. На них используется `.is-holiday` с тёмным `#4F1805`; на фоне,
+4.5:1 для даты 17px. На них используется `.is-holiday` с тёмным `#4F1805`; на фоне,
 белой, жёлтой плашке и обычном дне — `#9A3E0B`.
 
 ## Legend
@@ -112,7 +138,7 @@ DaySheet
 
 ```
 StatusOption
-  части    swatch 20×20, название, деталь (часы) 12px
+  части    swatch 18×18, название, деталь (часы) 12px
   states   default, hover, selected (2px accent inset), focus-visible
   tokens   --color-surface-soft, --color-accent, статусные цвета
   a11y     aria-pressed; детали читаются вместе с названием
@@ -155,9 +181,11 @@ Toast
 
 ```
 Landing
-  части    wordmark Hibi, иконка, h1, лид, установка, ссылка на календарь, примечание
+  части    wordmark Hibi (Noto Serif), иконка, h1 (Noto Serif), лид, установка,
+           ссылка на календарь, примечание, красное солнце за карточкой и
+           вертикальное «日々の暦» на широком экране
   states   install prompt доступен / недоступен / iOS; standalone → редирект в app/
-  tokens   --color-bg, --color-text, --color-accent, --font-display
+  tokens   --color-bg, --color-text, --color-accent, --color-sun, --font-serif
   a11y     один h1, кнопка установки — <button>, ссылка — <a>
   used on  L01
 ```
@@ -167,6 +195,8 @@ Landing
 - Основной экран: `max-width: 448px`, контент 73% ширины, по центру.
 - До 360px: уменьшаются поля и межстрочные интервалы, шрифт месяца через `clamp`.
 - 600px+: landing становится двухколоночным; приложение остаётся узкой колонкой.
+- До 1100px вертикальная надпись на лендинге скрывается, чтобы не выходить за
+  поля; в приложении «日々» остаётся в левом поле на всех ширинах.
 - Высота: композиция прижата к верху с полем 40–60px на всех экранах. На низких
   экранах контент не вылезает из `100svh` за счёт допустимой прокрутки.
 - Поддерживаются `prefers-reduced-motion` и safe-area insets.

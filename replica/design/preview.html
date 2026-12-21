@@ -92,11 +92,13 @@
       .ds-month {
         font-family: var(--font-display);
         font-size: var(--text-month);
-        font-weight: 800;
+        font-weight: 700;
         line-height: var(--text-month-line);
       }
       .ds-year {
+        font-family: var(--font-serif);
         font-size: var(--text-year);
+        font-weight: 500;
         line-height: var(--text-year-line);
       }
       .ds-weekday {
@@ -106,7 +108,7 @@
       }
       .ds-date {
         font-size: var(--text-date);
-        font-weight: 550;
+        font-weight: 600;
       }
       .ds-legend {
         font-size: var(--text-legend);
@@ -125,6 +127,33 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 10px;
+      }
+      .ds-motifs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 28px;
+      }
+      .ds-sun-demo {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: var(--color-sun);
+      }
+      .ds-vertical-demo {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+        font-family: var(--font-serif);
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.18em;
+      }
+      .ds-icon-demo {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        box-shadow: var(--shadow-pop);
       }
       .ds-status {
         display: grid;
@@ -164,7 +193,8 @@
       <section class="ds-section">
         <h2>Цветовые роли</h2>
         <p class="ds-note">
-          Пять статусных заливок, два выходных, бумага и собственный акцент Hibi.
+          Пять статусных заливок, два выходных, бумага, чернильный акцент и
+          красное солнце Hibi.
           Контраст всех текстовых пар — в
           <a href="contrast-report.txt">contrast-report.txt</a>.
         </p>
@@ -191,7 +221,11 @@
           </div>
           <div class="ds-swatch">
             <div class="ds-chip" style="background: var(--color-accent)"></div>
-            <p>accent<code>#2F5144</code></p>
+            <p>accent<code>#1C1916</code></p>
+          </div>
+          <div class="ds-swatch">
+            <div class="ds-chip" style="background: var(--color-sun)"></div>
+            <p>sun<code>#D24033</code></p>
           </div>
         </div>
       </section>
@@ -202,17 +236,36 @@
           <div class="ds-type-row">
             <span class="ds-month">10</span>
             <span class="ds-year">2025</span>
-            <small>Barlow Condensed 800 · месяц / Inter 400 · год</small>
+            <small>Noto Serif 700 · месяц / Noto Serif 500 · год</small>
           </div>
           <div class="ds-type-row">
             <span class="ds-weekday">M&nbsp;&nbsp;T&nbsp;&nbsp;W&nbsp;&nbsp;T&nbsp;&nbsp;F&nbsp;&nbsp;S&nbsp;&nbsp;S</span>
             <span class="ds-date">17&nbsp;&nbsp;18&nbsp;&nbsp;31</span>
-            <small>дни недели / даты</small>
+            <small>Inter 600 · дни недели / даты</small>
           </div>
           <div class="ds-type-row">
             <span class="ds-legend">通常営業日（10:30-18:00 最終受付）</span>
             <small>Noto Sans JP 400 · легенда</small>
           </div>
+        </div>
+      </section>
+
+      <section class="ds-section">
+        <h2>Восточные мотивы</h2>
+        <p class="ds-note">
+          Красное солнце, вертикальное «日々の暦» и новая иконка с иероглифом
+          <code>日</code>. Солнце в приложении частично скрыто за месяцем.
+        </p>
+        <div class="ds-motifs">
+          <div class="ds-sun-demo" aria-hidden="true"></div>
+          <span class="ds-vertical-demo" aria-hidden="true">日々の暦</span>
+          <img
+            class="ds-icon-demo"
+            src="../../icons/icon-192.png"
+            width="64"
+            height="64"
+            alt=""
+          />
         </div>
       </section>
 
@@ -323,4 +376,3 @@
     </main>
   </body>
 </html>
-

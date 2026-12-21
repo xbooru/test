@@ -16,6 +16,7 @@ module.exports = {
         "text-muted": "var(--color-text-muted)",
         accent: "var(--color-accent)",
         "on-accent": "var(--color-on-accent)",
+        sun: "var(--color-sun)",
         danger: "var(--color-danger)",
         success: "var(--color-success)",
         "status-regular": "var(--color-status-regular)",
@@ -31,6 +32,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
+        serif: ["var(--font-serif)"],
         display: ["var(--font-display)"],
       },
       fontSize: {
@@ -40,6 +42,11 @@ module.exports = {
         lg: ["var(--text-lg)", "var(--text-lg-line)"],
         xl: ["var(--text-xl)", "var(--text-xl-line)"],
         display: ["var(--text-display)", "var(--text-display-line)"],
+        year: ["var(--text-year)", "var(--text-year-line)"],
+        weekday: ["var(--text-weekday)", "var(--text-weekday-line)"],
+        date: ["var(--text-date)", "var(--text-date-line)"],
+        legend: ["var(--text-legend)", "var(--text-legend-line)"],
+        month: ["var(--text-month)", "var(--text-month-line)"],
       },
       borderRadius: {
         sm: "var(--radius-sm)",
@@ -57,4 +64,3 @@ module.exports = {
     },
   },
 };
-

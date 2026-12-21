@@ -1,4 +1,4 @@
-const CACHE = "hibi-shell-v1.0.1";
+const CACHE = "hibi-shell-v1.1.0";
 
 const ASSETS = [
   "./",
@@ -17,8 +17,11 @@ const ASSETS = [
   "./js/ui.js",
   "./fonts/inter-cyrillic.woff2",
   "./fonts/inter-latin.woff2",
-  "./fonts/barlow-condensed-800.woff2",
   "./fonts/noto-sans-jp-subset.woff2",
+  "./fonts/noto-serif-cyrillic.woff2",
+  "./fonts/noto-serif-latin.woff2",
+  "./fonts/noto-serif-jp-subset.woff2",
+  "./img/paper-grain.png",
   "./icons/favicon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
