@@ -4,15 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#14161a" />
     <meta
       name="description"
       content="open-obsidian — an open source, local-first Markdown knowledge base that runs entirely in your browser. Open alternative to Obsidian with wikilinks, backlinks, graph view and a plugin API."
     />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icons/favicon.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>open-obsidian — local-first Markdown knowledge base</title>
     <script type="module" crossorigin src="./assets/index-BwzPyYgY.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DH0fwSJ6.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>
